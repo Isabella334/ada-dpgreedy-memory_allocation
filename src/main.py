@@ -1,3 +1,5 @@
+import os
+
 def knapsack_vm(memory, value, capacity):
     n = len(memory)
 
@@ -45,22 +47,39 @@ def read_input(file_path):
 
 
 def main():
-    file_path = "../examples/example4.txt"
+    base_dir = os.path.dirname(__file__)
+    examples_dir = os.path.join(base_dir, "..", "examples")
 
-    memory, value, capacity = read_input(file_path)
+    test_files = [
+        "example_input.txt",
+        "case_base.txt",
+        "case_no_fit.txt",
+        "case_greedy_fail.txt",
+        "case_optimal_combo.txt"
+    ]
 
-    max_value, selected = knapsack_vm(memory, value, capacity)
+    for file_name in test_files:
+        file_path = os.path.join(examples_dir, file_name)
 
-    total_memory = sum(memory[i] for i in selected)
+        print(f"\n------ Caso: {file_name} ------")
 
-    print("Memoria total disponible:", capacity)
-    print("Valor máximo alcanzable:", max_value)
-    print("Índices de VMs seleccionadas:", selected)
-    print("Memoria utilizada:", total_memory)
+        try:
+            memory, value, capacity = read_input(file_path)
+            max_value, selected = knapsack_vm(memory, value, capacity)
 
-    print("\nDetalle de selección:")
-    for i in selected:
-        print(f"VM {i}: memoria={memory[i]}, valor={value[i]}")
+            print("Memoria total disponible:", capacity)
+            print("Valor máximo alcanzable:", max_value)
+            print("Índices de VMs seleccionadas:", selected)
+
+            used_memory = sum(memory[i] for i in selected)
+            print("Memoria utilizada:", used_memory)
+
+            print("\nDetalle de selección:")
+            for i in selected:
+                print(f"VM {i}: memoria={memory[i]}, valor={value[i]}")
+
+        except Exception as e:
+            print("Error al procesar el archivo:", e)
 
 
 if __name__ == "__main__":
