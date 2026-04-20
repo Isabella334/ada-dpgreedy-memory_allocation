@@ -26,8 +26,7 @@ Las VMs son indivisibles (0/1), es decir, se seleccionan completamente o no se s
 
 ### 📊 Complejidad
 
-- **Tiempo:** \(O(nW)\)  
-- **Espacio:** \(O(nW)\)
+- **Tiempo:** \(O(nW)\)
 
 
 ---
@@ -95,3 +94,10 @@ Desde la carpeta `src/`:
 ```bash
 python3 main.py
 ```
+
+El programa ejecuta automáticamente todos los casos de prueba y muestra:
+
+- Valor máximo alcanzado
+- VMs seleccionadas
+- Memoria utilizada
+- Detalle de cada VM
